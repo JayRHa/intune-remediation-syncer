@@ -1,20 +1,71 @@
 <!-- jr-brand:start -->
-<div align="center">
+<p align="center">
   <a href="https://jannikreinhard.com/">
-    <img src="https://raw.githubusercontent.com/JayRHa/.github/main/assets/readme/brand-header.png" alt="Jannik Reinhard — Driving AI with passion" width="100%">
+    <img src="https://raw.githubusercontent.com/JayRHa/.github/main/assets/readme/brand-header.png" alt="Jannik Reinhard — I help enterprises ship secure AI agents" width="100%">
   </a>
-  <h1>Remediation Syncer</h1>
-  <p><strong>Synchronizes Microsoft Intune Proactive Remediation scripts between repositories and environments.</strong></p>
-  <p>
-  <a href="https://jannikreinhard.com/"><img src="https://img.shields.io/badge/Website-146CDD?style=flat-square&amp;logo=wordpress&amp;logoColor=white" alt="Website"></a>
-  <a href="https://github.com/JayRHa"><img src="https://img.shields.io/badge/GitHub-081427?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
-  <a href="https://www.linkedin.com/in/jannik-r/"><img src="https://img.shields.io/badge/LinkedIn-0795FF?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
-  <a href="https://x.com/jannik_reinhard"><img src="https://img.shields.io/badge/X-081427?style=flat-square&amp;logo=x&amp;logoColor=white" alt="X"></a>
-  <a href="https://www.youtube.com/@jannikreinhard"><img src="https://img.shields.io/badge/YouTube-146CDD?style=flat-square&amp;logo=youtube&amp;logoColor=white" alt="YouTube"></a>
-  </p>
-  <p><sub>Driving AI with passion · Microsoft Foundry · Intune · Azure</sub></p>
-</div>
+</p>
+<p align="center">
+  <a href="https://jannikreinhard.com/">Website</a> ·
+  <a href="https://www.linkedin.com/in/jannik-r/">LinkedIn</a> ·
+  <a href="https://x.com/jannik_reinhard">X</a> ·
+  <a href="https://www.youtube.com/@jannikreinhard">YouTube</a>
+</p>
 <!-- jr-brand:end -->
+
+# Intune remediation syncer
+
+**Type:** Tool or application · **Status:** Community project
+
+## Overview
+
+Synchronizes Microsoft Intune Proactive Remediation scripts between repositories and environments.
+
+- **Export** all Proactive Remediation scripts from Intune into a Git-friendly folder structure
+- **Import** remediation scripts from your repository back into Intune (create new or update existing)
+- Stores script metadata and assignments in a `script.yaml` definition file per remediation
+- Supports group assignments with schedules (daily, hourly)
+- **Dry run mode** (`-WhatIf`) to preview import changes without modifying Intune
+- Skips built-in Microsoft global scripts during export
+- Warns about orphaned local folders that no longer exist in Intune
+- Tenant ID passed as parameter -- no hardcoded values
+
+<a id="prerequisites"></a>
+
+## Requirements
+
+| Requirement | Details |
+|---|---|
+| **PowerShell** | 5.1 or later (PowerShell 7+ recommended) |
+| **Microsoft.Graph** | Core module for `Connect-MgGraph` and `Invoke-MgGraphRequest` |
+| **powershell-yaml** | YAML serialization (`ConvertTo-Yaml` / `ConvertFrom-Yaml`) |
+
+### Graph API Permissions
+
+| Permission | Mode | Type |
+|---|---|---|
+| `DeviceManagementConfiguration.ReadWrite.All` | Export + Import | Delegated or Application |
+
+> For export-only usage, `DeviceManagementConfiguration.Read.All` is sufficient.
+
+<a id="setup"></a>
+
+## Quickstart
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/JayRHa/intune-remediation-syncer.git
+cd intune-remediation-syncer
+```
+
+### 2. Install required PowerShell modules
+
+```powershell
+Install-Module -Name Microsoft.Graph -Scope CurrentUser -Force
+Install-Module -Name powershell-yaml -Scope CurrentUser -Force
+```
+
+That's it. The script handles Graph authentication via `Connect-MgGraph` with your tenant ID as a parameter.
 
 ## Table of Contents
 
@@ -33,17 +84,6 @@
 - [CI/CD Integration](#cicd-integration)
 - [Contributing](#contributing)
 - [License](#license)
-
-## Overview
-
-- **Export** all Proactive Remediation scripts from Intune into a Git-friendly folder structure
-- **Import** remediation scripts from your repository back into Intune (create new or update existing)
-- Stores script metadata and assignments in a `script.yaml` definition file per remediation
-- Supports group assignments with schedules (daily, hourly)
-- **Dry run mode** (`-WhatIf`) to preview import changes without modifying Intune
-- Skips built-in Microsoft global scripts during export
-- Warns about orphaned local folders that no longer exist in Intune
-- Tenant ID passed as parameter -- no hardcoded values
 
 ## Architecture
 
@@ -97,40 +137,6 @@ RemediationSyncer/
 ```
 
 Each remediation script in Intune maps to a folder under `remediation-scripts/`. The folder name corresponds to the `displayName` from the YAML metadata.
-
-## Prerequisites
-
-| Requirement | Details |
-|---|---|
-| **PowerShell** | 5.1 or later (PowerShell 7+ recommended) |
-| **Microsoft.Graph** | Core module for `Connect-MgGraph` and `Invoke-MgGraphRequest` |
-| **powershell-yaml** | YAML serialization (`ConvertTo-Yaml` / `ConvertFrom-Yaml`) |
-
-### Graph API Permissions
-
-| Permission | Mode | Type |
-|---|---|---|
-| `DeviceManagementConfiguration.ReadWrite.All` | Export + Import | Delegated or Application |
-
-> For export-only usage, `DeviceManagementConfiguration.Read.All` is sufficient.
-
-## Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/JayRHa/RemediationSyncer.git
-cd RemediationSyncer
-```
-
-### 2. Install required PowerShell modules
-
-```powershell
-Install-Module -Name Microsoft.Graph -Scope CurrentUser -Force
-Install-Module -Name powershell-yaml -Scope CurrentUser -Force
-```
-
-That's it. The script handles Graph authentication via `Connect-MgGraph` with your tenant ID as a parameter.
 
 ## Usage
 
@@ -366,13 +372,7 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for d
 Copyright (c) 2024 Jannik Reinhard
 
 <!-- jr-brand-footer:start -->
-
 ---
 
-<div align="center">
-  <p><sub>Built and maintained by <a href="https://jannikreinhard.com/">Jannik Reinhard</a> · Microsoft MVP for Security and AI Platform.</sub></p>
-  <p><a href="https://www.buymeacoffee.com/jannikreinf">Support the open-source work</a></p>
-  <p><strong>Stay healthy, Cheers Jannik</strong></p>
-</div>
-
+[Articles and guides](https://jannikreinhard.com/) · [Repository index](https://github.com/JayRHa/.github/blob/main/REPOSITORIES.md)
 <!-- jr-brand-footer:end -->
