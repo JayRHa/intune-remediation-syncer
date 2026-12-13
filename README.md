@@ -51,6 +51,18 @@ Synchronizes Microsoft Intune Proactive Remediation scripts between repositories
 
 ## Quickstart
 
+For a one-time import without assignments, preview [Activate-Numlock](https://github.com/JayRHa/intune-remediation-scripts/tree/main/Activate-Numlock) using the [catalog importer](https://github.com/JayRHa/intune-remediation-scripts/tree/main/tools). This syncer also reads metadata and assignments. Review both before importing a change.
+
+Compare the two [offline metadata snapshots](examples/numlock/) for the same script pair. The example changes only the display name for the pilot. Both retain the user context and empty assignments. The example lives outside the sync directory.
+
+```diff
+-displayName: Activate Numlock
++displayName: Activate Numlock (pilot)
+ runAsAccount: user
+ runAs32Bit: false
+ assignments: []
+```
+
 ### 1. Clone the repository
 
 ```bash

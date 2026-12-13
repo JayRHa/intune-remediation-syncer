@@ -1,0 +1,4 @@
+displayName: Activate Numlock (pilot)
+runAsAccount: user
+runAs32Bit: false
+assignments: []
